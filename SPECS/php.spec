@@ -66,7 +66,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 1%{?dist}
+Release: 2%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -1565,6 +1565,9 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Wed May 15 2019 Joe Orton <jorton@redhat.com> - 7.2.11-2
+- rebuild (#1695587)
+
 * Wed Oct 10 2018 Remi Collet <rcollet@redhat.com> - 7.2.11-1
 - update to 7.2.11 #1628543
 
