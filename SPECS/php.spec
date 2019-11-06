@@ -66,7 +66,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 2%{?dist}
+Release: 4%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -116,6 +116,7 @@ Patch48: php-7.2.7-getallheaders.patch
 # Upstream fixes (100+)
 
 # Security fixes (200+)
+Patch200: php-7.2.11-CVE-2019-11043.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -718,6 +719,7 @@ low-level PHP extension for the libsodium cryptographic library.
 # upstream patches
 
 # security patches
+%patch200 -p1 -b .cve11043
 
 # Fixes for tests
 %patch300 -p1 -b .datetests
@@ -1565,6 +1567,9 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Tue Oct 29 2019 Remi Collet <rcollet@redhat.com> - 7.2.11-4
+- fix underflow in env_path_info in fpm_main.c CVE-2019-11043
+
 * Wed May 15 2019 Joe Orton <jorton@redhat.com> - 7.2.11-2
 - rebuild (#1695587)
 
