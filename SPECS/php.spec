@@ -67,7 +67,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 2%{?dist}
+Release: 5%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -116,6 +116,7 @@ Patch47: php-5.6.3-phpinfo.patch
 # Upstream fixes (100+)
 
 # Security fixes (200+)
+Patch200: php-7.3.5-CVE-2019-11043.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -721,6 +722,7 @@ low-level PHP extension for the libsodium cryptographic library.
 # upstream patches
 
 # security patches
+%patch200 -p1 -b .cve11043
 
 # Fixes for tests
 %patch300 -p1 -b .datetests
@@ -815,10 +817,6 @@ chmod 644 README.*
 
 # Some extensions have their own configuration file
 cp %{SOURCE50} 10-opcache.ini
-
-%ifarch x86_64
-sed -e '/opcache.huge_code_pages/s/0/1/' -i 10-opcache.ini
-%endif
 
 
 %build
@@ -1571,6 +1569,12 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Tue Oct 29 2019 Remi Collet <rcollet@redhat.com> - 7.3.5-5
+- fix underflow in env_path_info in fpm_main.c CVE-2019-11043
+
+* Mon Jul  1 2019 Remi Collet <rcollet@redhat.com> - 7.3.5-3
+- fix AVC denied httpd_execmem when php-opcache is installed #1725104
+
 * Tue May 14 2019 Remi Collet <rcollet@redhat.com> - 7.3.5-2
 - cleanup php-devel dependencies
 
