@@ -69,7 +69,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: 5.4.16
-Release: 47%{?dist}
+Release: 48%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -217,6 +217,7 @@ Patch163: php-5.4.16-CVE-2018-5784.patch
 Patch164: php-5.4.16-CVE-2019-9024.patch
 Patch165: php-5.4.16-CVE-2018-5712.patch
 Patch166: php-5.4.16-CVE-2018-10547.patch
+Patch167: php-5.4.16-CVE-2019-11043.patch
 
 
 BuildRequires: bzip2-devel, curl-devel >= 7.9, gmp-devel
@@ -804,6 +805,7 @@ support for using the enchant library to PHP.
 %patch164 -p1 -b .cve9024
 %patch165 -p1 -b .cve5712
 %patch166 -p1 -b .cve10547
+%patch167 -p1 -b .cve11043
 
 
 # Prevent %%doc confusion over LICENSE files
@@ -1575,6 +1577,9 @@ fi
 
 
 %changelog
+* Tue Oct 29 2019 Remi Collet <rcollet@redhat.com> - 5.4.16-48
+- fix underflow in env_path_info in fpm_main.c CVE-2019-11043
+
 * Wed Aug 21 2019 Remi Collet <rcollet@redhat.com> - 5.4.16-47
 - fix stack-buffer-overflow while parsing HTTP response CVE-2018-7584
 - fix out-of-bounds read in base64_decode_xmlrpc CVE-2019-9024
