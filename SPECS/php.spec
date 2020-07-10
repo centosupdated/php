@@ -60,7 +60,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 3%{?dist}
+Release: 4%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -109,6 +109,7 @@ Patch47: php-5.6.3-phpinfo.patch
 
 # Upstream fixes (100+)
 Patch100: php-bug79600.patch
+Patch101: php-bug79657.patch
 
 # Security fixes (200+)
 
@@ -721,6 +722,7 @@ in pure PHP.
 
 # upstream patches
 %patch100 -p1 -b .bug79600
+%patch101 -p1 -b .bug79657
 
 # security patches
 
@@ -1513,6 +1515,9 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Mon Jun 15 2020 Remi Collet <rcollet@redhat.com> - 7.4.6-4
+- fix regression in 7.4.6 with generators and exception
+
 * Wed May 27 2020 Remi Collet <rcollet@redhat.com> - 7.4.6-3
 - build phpdbg only once
 - fix regression in 7.4.6 when yielding an array based generator
