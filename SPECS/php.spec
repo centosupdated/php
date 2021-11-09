@@ -54,13 +54,13 @@
 %global with_tidy     0
 %endif
 
-%global upver        7.4.6
+%global upver        7.4.19
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 4%{?dist}
+Release: 1%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -102,14 +102,10 @@ Patch42: php-7.3.3-systzdata-v18.patch
 Patch43: php-7.4.0-phpize.patch
 # Use -lldap_r for OpenLDAP
 Patch45: php-7.4.0-ldap_r.patch
-# Make php_config.h constant across builds
-Patch46: php-7.2.4-fixheader.patch
 # drop "Configure command" from phpinfo output
 Patch47: php-5.6.3-phpinfo.patch
 
 # Upstream fixes (100+)
-Patch100: php-bug79600.patch
-Patch101: php-bug79657.patch
 
 # Security fixes (200+)
 
@@ -717,12 +713,9 @@ in pure PHP.
 %if 0%{?fedora} >= 18 || 0%{?rhel} >= 7
 %patch45 -p1 -b .ldap_r
 %endif
-%patch46 -p1 -b .fixheader
 %patch47 -p1 -b .phpinfo
 
 # upstream patches
-%patch100 -p1 -b .bug79600
-%patch101 -p1 -b .bug79657
 
 # security patches
 
@@ -814,6 +807,7 @@ cp %{SOURCE50} %{SOURCE51} %{SOURCE53} .
 %build
 # Set build date from https://reproducible-builds.org/specs/source-date-epoch/
 export SOURCE_DATE_EPOCH=$(date +%s -r NEWS)
+export PHP_UNAME=$(uname)
 
 # Force use of system libtool:
 libtoolize --force --copy
@@ -1515,6 +1509,9 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Thu May 20 2021 Remi Collet <rcollet@redhat.com> - 7.4.19-1
+- rebase to 7.4.19 #1944110
+
 * Mon Jun 15 2020 Remi Collet <rcollet@redhat.com> - 7.4.6-4
 - fix regression in 7.4.6 with generators and exception
 
