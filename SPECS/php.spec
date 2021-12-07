@@ -56,13 +56,13 @@
 %bcond_with      imap
 %bcond_without   lmdb
 
-%global upver        8.0.6
+%global upver        8.0.12
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 9%{?dist}
+Release: 1%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -104,7 +104,7 @@ Patch9: php-8.0.6-deprecated.patch
 # Use system nikic/php-parser
 Patch41: php-8.0.0-parser.patch
 # use system tzdata
-Patch42: php-8.0.0-systzdata-v19.patch
+Patch42: php-8.0.10-systzdata-v20.patch
 # See http://bugs.php.net/53436
 Patch43: php-7.4.0-phpize.patch
 # Use -lldap_r for OpenLDAP
@@ -112,10 +112,17 @@ Patch45: php-7.4.0-ldap_r.patch
 # drop "Configure command" from phpinfo output
 # and only use gcc (instead of full version)
 Patch47: php-8.0.0-phpinfo.patch
+# add sha256 / sha512 security protocol, from 8.1
+Patch48: php-8.0.10-snmp-sha.patch
+# switch phar to use sha256 signature by default, from 8.1
+# implement openssl_256 and openssl_512 for phar signatures, from 8.1
+Patch49: php-8.0.10-phar-sha.patch
+# compatibility with OpenSSL 3.0, from 8.1
+Patch50: php-8.0.10-openssl3.patch
+# use system libxcrypt
+Patch51: php-8.0.12-crypt.patch
 
 # Upstream fixes (100+)
-Patch100: php-openssl3.patch
-Patch101: php-net-snmp.patch
 
 # Security fixes (200+)
 
@@ -710,10 +717,13 @@ in pure PHP.
 %patch45 -p1 -b .ldap_r
 %endif
 %patch47 -p1 -b .phpinfo
+%patch48 -p1 -b .sha
+%patch49 -p1 -b .pharsha
+%patch50 -p1 -b .openssl3
+rm ext/openssl/tests/p12_with_extra_certs.p12
+%patch51 -p1 -b .libxcrypt
 
 # upstream patches
-%patch100 -p1 -b .openssl3
-%patch101 -p1 -b .nodes
 
 # security patches
 
@@ -869,6 +879,7 @@ ln -sf ../configure
     --with-openssl \
     --with-system-ciphers \
     --with-external-pcre \
+    --with-external-libcrypt \
 %ifarch s390 s390x sparc64 sparcv9 riscv64
     --without-pcre-jit \
 %endif
@@ -1525,6 +1536,17 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Tue Oct 26 2021 Remi Collet <rcollet@redhat.com> - 8.0.12-1
+- rebase to 8.0.12 #2017111 #1981423
+- build using system libxcrypt #2015903
+
+* Tue Sep 14 2021 Remi Collet <rcollet@redhat.com> - 8.0.10-1
+- rebase to 8.0.10 #1992513
+- compatibility with OpenSSL 3.0 #1992492
+- snmp:  add sha256 / sha512 security protocol #1936635
+- phar: implement openssl_256 and openssl_512 for phar signatures
+- phar: use sha256 signature by default
+
 * Thu Aug 19 2021 DJ Delorie <dj@redhat.com> - 8.0.6-9
 - Rebuilt for libffi 3.4.2 SONAME transition.
   Related: rhbz#1891914
