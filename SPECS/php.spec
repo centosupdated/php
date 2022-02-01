@@ -56,7 +56,7 @@
 %bcond_with      imap
 %bcond_without   lmdb
 
-%global upver        8.0.12
+%global upver        8.0.13
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
@@ -120,7 +120,7 @@ Patch49: php-8.0.10-phar-sha.patch
 # compatibility with OpenSSL 3.0, from 8.1
 Patch50: php-8.0.10-openssl3.patch
 # use system libxcrypt
-Patch51: php-8.0.12-crypt.patch
+Patch51: php-8.0.13-crypt.patch
 
 # Upstream fixes (100+)
 
@@ -1536,6 +1536,10 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Wed Dec 15 2021 Remi Collet <rcollet@redhat.com> - 8.0.13-1
+- rebase to 8.0.13 #2032429
+- refresh configuration files from upstream
+
 * Tue Oct 26 2021 Remi Collet <rcollet@redhat.com> - 8.0.12-1
 - rebase to 8.0.12 #2017111 #1981423
 - build using system libxcrypt #2015903
