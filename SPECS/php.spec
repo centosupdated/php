@@ -60,7 +60,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 2%{?dist}
+Release: 3%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -110,6 +110,7 @@ Patch47: php-5.6.3-phpinfo.patch
 # Security fixes (200+)
 Patch200: php-7.4.19-CVE-2021-21703.patch
 Patch201: php-7.4.19-CVE-2021-21705.patch
+Patch202: php-CVE-2022-31626.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -722,6 +723,7 @@ in pure PHP.
 # security patches
 %patch200 -p1 -b .cve21705
 %patch201 -p1 -b .cve21703
+%patch202 -p1 -b .cve31626
 
 # Fixes for tests
 %patch300 -p1 -b .datetests
@@ -1513,6 +1515,10 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Wed Jun 22 2022 Remi Collet <rcollet@redhat.com> - 7.4.19-3
+- fix password of excessive length triggers buffer overflow leading to RCE
+  CVE-2022-31626
+
 * Wed Jan 19 2022 Remi Collet <rcollet@redhat.com> - 7.4.19-2
 - fix SSRF bypass in FILTER_VALIDATE_URL
   CVE-2021-21705
