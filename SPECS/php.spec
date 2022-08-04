@@ -62,7 +62,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 1%{?dist}
+Release: 2%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -125,6 +125,7 @@ Patch51: php-8.0.13-crypt.patch
 # Upstream fixes (100+)
 
 # Security fixes (200+)
+Patch200: php-CVE-2022-31626.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -726,6 +727,7 @@ rm ext/openssl/tests/p12_with_extra_certs.p12
 # upstream patches
 
 # security patches
+%patch200 -p1 -b .cve31626
 
 # Fixes for tests
 %patch300 -p1 -b .datetests
@@ -1536,6 +1538,10 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Wed Jun 22 2022 Remi Collet <rcollet@redhat.com> - 8.0.13-2
+- fix password of excessive length triggers buffer overflow leading to RCE
+  CVE-2022-31626
+
 * Wed Dec 15 2021 Remi Collet <rcollet@redhat.com> - 8.0.13-1
 - rebase to 8.0.13 #2032429
 - refresh configuration files from upstream
