@@ -60,7 +60,7 @@
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 1%{?dist}
+Release: 2%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -1505,6 +1505,9 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Mon Aug  1 2022 Remi Collet <rcollet@redhat.com> - 8.0.20-2
+- snmp3 calls using authPriv or authNoPriv immediately return false #2104630
+
 * Wed Jul 20 2022 Remi Collet <rcollet@redhat.com> - 8.0.20-1
 - rebase to 8.0.20 #2100876
 - fix wrong mod_php configuration #2094728
