@@ -56,13 +56,13 @@
 %bcond_with      imap
 %bcond_without   lmdb
 
-%global upver        8.0.13
+%global upver        8.0.20
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 1%{?dist}
+Release: 3%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -102,9 +102,9 @@ Patch9: php-8.0.6-deprecated.patch
 
 # Functional changes
 # Use system nikic/php-parser
-Patch41: php-8.0.0-parser.patch
+Patch41: php-8.0.19-parser.patch
 # use system tzdata
-Patch42: php-8.0.10-systzdata-v20.patch
+Patch42: php-8.0.10-systzdata-v21.patch
 # See http://bugs.php.net/53436
 Patch43: php-7.4.0-phpize.patch
 # Use -lldap_r for OpenLDAP
@@ -123,6 +123,7 @@ Patch50: php-8.0.10-openssl3.patch
 Patch51: php-8.0.13-crypt.patch
 
 # Upstream fixes (100+)
+Patch100: php-mbstring.patch
 
 # Security fixes (200+)
 
@@ -148,6 +149,7 @@ BuildRequires: pkgconfig(zlib) >= 1.2.0.4
 BuildRequires: smtpdaemon
 BuildRequires: pkgconfig(libedit)
 BuildRequires: pkgconfig(libpcre2-8) >= 10.30
+BuildRequires: pkgconfig(libxcrypt)
 BuildRequires: bzip2
 BuildRequires: perl-interpreter
 BuildRequires: autoconf
@@ -237,7 +239,6 @@ Summary: PHP FastCGI Process Manager
 BuildRequires: libacl-devel
 BuildRequires: pkgconfig(libsystemd) >= 209
 Requires: php-common%{?_isa} = %{version}-%{release}
-Requires(pre): /usr/sbin/useradd
 %{?systemd_requires}
 # To ensure correct /var/lib/php/session ownership:
 Requires(pre): httpd-filesystem
@@ -319,7 +320,7 @@ Requires: zlib-devel%{?_isa}
 Provides: php-zts-devel = %{version}-%{release}
 Provides: php-zts-devel%{?_isa} = %{version}-%{release}
 %endif
-Recommends: php-nikic-php-parser4 >= 4.3.0
+Recommends: php-nikic-php-parser4 >= 4.13.0
 
 
 %description devel
@@ -711,6 +712,7 @@ in pure PHP.
 %patch8 -p1 -b .libdb
 %patch9 -p1 -b .deprecated
 
+%patch41 -p1 -b .syslib
 %patch42 -p1 -b .systzdata
 %patch43 -p1 -b .headers
 %if 0%{?fedora} >= 18 || 0%{?rhel} >= 7
@@ -724,6 +726,7 @@ rm ext/openssl/tests/p12_with_extra_certs.p12
 %patch51 -p1 -b .libxcrypt
 
 # upstream patches
+%patch100 -p1 -b .up
 
 # security patches
 
@@ -732,7 +735,7 @@ rm ext/openssl/tests/p12_with_extra_certs.p12
 
 
 # Prevent %%doc confusion over LICENSE files
-cp Zend/LICENSE Zend/ZEND_LICENSE
+cp Zend/LICENSE ZEND_LICENSE
 cp TSRM/LICENSE TSRM_LICENSE
 cp sapi/fpm/LICENSE fpm_LICENSE
 cp ext/mbstring/libmbfl/LICENSE libmbfl_LICENSE
@@ -753,8 +756,6 @@ mkdir build-cgi build-embedded \
 # ----- Manage known as failed test -------
 # affected by systzdata patch
 rm ext/date/tests/timezone_location_get.phpt
-rm ext/date/tests/timezone_version_get.phpt
-rm ext/date/tests/timezone_version_get_basic1.phpt
 # fails sometime
 rm ext/sockets/tests/mcast_ipv?_recv.phpt
 # cause stack exhausion
@@ -1400,7 +1401,7 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 %files common -f files.common
 %doc EXTENSIONS NEWS UPGRADING* README.REDIST.BINS *md docs
-%license LICENSE TSRM_LICENSE
+%license LICENSE TSRM_LICENSE ZEND_LICENSE
 %license libmagic_LICENSE
 %license timelib_LICENSE
 %doc php.ini-*
@@ -1536,6 +1537,18 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Mon Aug  1 2022 Remi Collet <rcollet@redhat.com> - 8.0.20-3
+- snmp3 calls using authPriv or authNoPriv immediately return false #2104630
+
+* Mon Jun 13 2022 Remi Collet <rcollet@redhat.com> - 8.0.20-2
+- fix patch41 not applied (use system nikic/php-parser when available)
+
+* Mon Jun 13 2022 Remi Collet <rcollet@redhat.com> - 8.0.20-1
+- rebase to 8.0.20 #2095752
+- clean unneeded dependency on useradd command #2095447
+- add upstream patch to initialize pcre before mbstring
+- retrieve tzdata version from /usr/share/zoneinfo/tzdata.zi
+
 * Wed Dec 15 2021 Remi Collet <rcollet@redhat.com> - 8.0.13-1
 - rebase to 8.0.13 #2032429
 - refresh configuration files from upstream
