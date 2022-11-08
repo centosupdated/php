@@ -54,13 +54,13 @@
 %global with_tidy     0
 %endif
 
-%global upver        7.4.19
+%global upver        7.4.30
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 4%{?dist}
+Release: 1%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -97,7 +97,7 @@ Patch6: php-7.4.0-embed.patch
 Patch8: php-7.2.0-libdb.patch
 
 # Functional changes
-Patch42: php-7.3.3-systzdata-v18.patch
+Patch42: php-7.3.3-systzdata-v19.patch
 # See http://bugs.php.net/53436
 Patch43: php-7.4.0-phpize.patch
 # Use -lldap_r for OpenLDAP
@@ -108,10 +108,6 @@ Patch47: php-5.6.3-phpinfo.patch
 # Upstream fixes (100+)
 
 # Security fixes (200+)
-Patch200: php-7.4.19-CVE-2021-21703.patch
-Patch201: php-7.4.19-CVE-2021-21705.patch
-Patch202: php-CVE-2022-31626.patch
-Patch203: php-CVE-2022-31625.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -217,7 +213,6 @@ Summary: PHP FastCGI Process Manager
 BuildRequires: libacl-devel
 BuildRequires: pkgconfig(libsystemd) >= 209
 Requires: php-common%{?_isa} = %{version}-%{release}
-Requires(pre): /usr/sbin/useradd
 %{?systemd_requires}
 # To ensure correct /var/lib/php/session ownership:
 Requires(pre): httpd-filesystem
@@ -722,17 +717,13 @@ in pure PHP.
 # upstream patches
 
 # security patches
-%patch200 -p1 -b .cve21705
-%patch201 -p1 -b .cve21703
-%patch202 -p1 -b .cve31626
-%patch203 -p1 -b .cve31625
 
 # Fixes for tests
 %patch300 -p1 -b .datetests
 
 
 # Prevent %%doc confusion over LICENSE files
-cp Zend/LICENSE Zend/ZEND_LICENSE
+cp Zend/LICENSE ZEND_LICENSE
 cp TSRM/LICENSE TSRM_LICENSE
 cp sapi/fpm/LICENSE fpm_LICENSE
 cp ext/mbstring/libmbfl/LICENSE libmbfl_LICENSE
@@ -753,8 +744,6 @@ mkdir build-cgi build-embedded \
 # ----- Manage known as failed test -------
 # affected by systzdata patch
 rm ext/date/tests/timezone_location_get.phpt
-rm ext/date/tests/timezone_version_get.phpt
-rm ext/date/tests/timezone_version_get_basic1.phpt
 # fails sometime
 rm ext/sockets/tests/mcast_ipv?_recv.phpt
 # cause stack exhausion
@@ -1379,7 +1368,7 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 %files common -f files.common
 %doc EXTENSIONS NEWS UPGRADING* README.REDIST.BINS *md docs
-%license LICENSE TSRM_LICENSE
+%license LICENSE TSRM_LICENSE ZEND_LICENSE
 %license libmagic_LICENSE
 %license timelib_LICENSE
 %doc php.ini-*
@@ -1517,9 +1506,8 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
-* Tue Aug  9 2022 Remi Collet <rcollet@redhat.com> - 7.4.19-4
-- fix uninitialized array in pg_query_params() leading to RCE
-  CVE-2022-31625
+* Thu Jul  7 2022 Remi Collet <rcollet@redhat.com> - 7.4.30-1
+- rebase to 7.4.30 #2099615
 
 * Wed Jun 22 2022 Remi Collet <rcollet@redhat.com> - 7.4.19-3
 - fix password of excessive length triggers buffer overflow leading to RCE
