@@ -64,7 +64,7 @@
 %bcond_with      imap
 %bcond_without   lmdb
 
-%global upver        8.1.8
+%global upver        8.1.14
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
@@ -1539,6 +1539,9 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Fri Jan 13 2023 Remi Collet <rcollet@redhat.com> - 8.1.14-1
+- rebase to 8.1.14
+
 * Wed Jul  6 2022 Remi Collet <rcollet@redhat.com> - 8.1.8-1
 - update to 8.1.8 #2070040
 
