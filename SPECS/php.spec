@@ -56,13 +56,13 @@
 %bcond_with      imap
 %bcond_without   lmdb
 
-%global upver        8.0.20
+%global upver        8.0.27
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
 Name: php
 Version: %{upver}%{?rcver:~%{rcver}}
-Release: 3%{?dist}
+Release: 1%{?dist}
 # All files licensed under PHP version 3.01, except
 # Zend is licensed under Zend
 # TSRM is licensed under BSD
@@ -118,12 +118,11 @@ Patch48: php-8.0.10-snmp-sha.patch
 # implement openssl_256 and openssl_512 for phar signatures, from 8.1
 Patch49: php-8.0.10-phar-sha.patch
 # compatibility with OpenSSL 3.0, from 8.1
-Patch50: php-8.0.10-openssl3.patch
+Patch50: php-8.0.21-openssl3.patch
 # use system libxcrypt
 Patch51: php-8.0.13-crypt.patch
 
 # Upstream fixes (100+)
-Patch100: php-mbstring.patch
 
 # Security fixes (200+)
 
@@ -726,7 +725,6 @@ rm ext/openssl/tests/p12_with_extra_certs.p12
 %patch51 -p1 -b .libxcrypt
 
 # upstream patches
-%patch100 -p1 -b .up
 
 # security patches
 
@@ -1537,6 +1535,9 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Fri Jan 13 2023 Remi Collet <rcollet@redhat.com> - 8.0.27-1
+- rebase to 8.0.27
+
 * Mon Aug  1 2022 Remi Collet <rcollet@redhat.com> - 8.0.20-3
 - snmp3 calls using authPriv or authNoPriv immediately return false #2104630
 
