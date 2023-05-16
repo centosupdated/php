@@ -54,7 +54,7 @@
 %global with_tidy     0
 %endif
 
-%global upver        7.4.30
+%global upver        7.4.33
 #global rcver        RC1
 
 Summary: PHP scripting language for creating dynamic web sites
@@ -108,6 +108,7 @@ Patch47: php-5.6.3-phpinfo.patch
 # Upstream fixes (100+)
 
 # Security fixes (200+)
+Patch200: php-CVE-2022-31631.patch
 
 # Fixes for tests (300+)
 # Factory is droped from system tzdata
@@ -717,6 +718,7 @@ in pure PHP.
 # upstream patches
 
 # security patches
+%patch200 -p1 -b .cve31631
 
 # Fixes for tests
 %patch300 -p1 -b .datetests
@@ -1506,6 +1508,11 @@ systemctl try-restart php-fpm.service >/dev/null 2>&1 || :
 
 
 %changelog
+* Fri Jan 13 2023 Remi Collet <rcollet@redhat.com> - 7.4.33-1
+- rebase to 7.4.33
+- fix: due to an integer overflow PDO::quote() may return unquoted string
+  CVE-2022-31631
+
 * Thu Jul  7 2022 Remi Collet <rcollet@redhat.com> - 7.4.30-1
 - rebase to 7.4.30 #2099615
 
